@@ -1,0 +1,27 @@
+[Unit]
+Description=Lingo Loco (Spanish game API)
+After=network.target
+
+[Service]
+Type=simple
+User=lingo
+Group=lingo
+EnvironmentFile=/etc/lingo/lingo.env
+WorkingDirectory=/var/lib/lingo
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /var/www/lingo.yeahlolnice.com/server.js
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/lib/lingo
+MemoryMax=150M
+
+[Install]
+WantedBy=multi-user.target

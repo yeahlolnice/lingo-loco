@@ -1,0 +1,10 @@
+{
+  "name": "Lingo Loco",
+  "short_name": "Lingo Loco",
+  "description": "Learn Spanish with your mates.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8ef",
+  "theme_color": "#ff7a3d",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
