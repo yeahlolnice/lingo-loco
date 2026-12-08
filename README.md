@@ -39,3 +39,15 @@ Run it locally: copy `dev.env.example` to `dev.env`, run `node --env-file=dev.en
 ## Adding lessons
 
 Add items to a lesson in `public/lessons.js`, or add a new lesson or unit; the format is described at the top of that file. Keep lesson ids unchanged once people have played them, because progress is stored by id.
+
+## Analytics
+
+`public/analytics.js` loads two Google Tag Manager containers: Lingo Loco's own (`GTM-KPFGJQM5`) and the shared yeahlolnice.com one (`GTM-W5SZSFFV`). The CSP in `deploy/nginx.conf` allows GTM and GA4; GTM Custom HTML tags are blocked by it, so use built-in tag types.
+
+The game pushes these events to the `dataLayer` (no names or personal details):
+
+| Event | Fields |
+|---|---|
+| `lesson_complete` | `lesson_id`, `lesson_mode` (lesson, practice, test), `xp`, `mistakes`, `perfect`, `duration_sec` |
+| `lesson_fail` | `lesson_id`, `lesson_mode`, `mistakes` |
+| `sign_up`, `login` | `method` |

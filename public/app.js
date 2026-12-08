@@ -19,6 +19,9 @@
     get(k, d) { try { const v = localStorage.getItem('lingo.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('lingo.' + k, JSON.stringify(v)); } catch { /* storage full or blocked */ } },
   };
+  // Game events for Google Tag Manager (see analytics.js). Never include names or other personal details.
+  // In GTM: Trigger = Custom Event with the event name; read the fields with Data Layer Variables.
+  const track = (event, params = {}) => { (window.dataLayer = window.dataLayer || []).push({ event, ...params }); };
   const settings = Object.assign({ sfx: true, speak: true }, store.get('settings', {}));
   const saveSettings = () => store.set('settings', settings);
 
@@ -671,6 +674,7 @@
     const cfg = L;
     L.state = 'end';
     document.removeEventListener('keydown', onLessonKey);
+    track('lesson_fail', { lesson_id: cfg.lessons.join(','), lesson_mode: cfg.mode, mistakes: cfg.mistakes });
     sfx.fail();
     app.className = 'result-mode';
     app.innerHTML = `<div class="result" style="--c:${cfg.color}">
@@ -704,6 +708,7 @@
       toast(e.message);
       res = { xp: 0 };
     }
+    track('lesson_complete', { lesson_id: cfg.lessons.join(','), lesson_mode: cfg.mode, xp: res.xp || 0, mistakes: cfg.mistakes, perfect, duration_sec: secs });
     sfx.done();
     confetti();
     const heading = cfg.mode === 'test' ? 'Unit unlocked!' : perfect ? '¡Perfecto!' : pick(['¡Muy bien!', '¡Excelente!', 'Lesson complete!']);
@@ -1001,6 +1006,7 @@
         try {
           const r = await api(signup ? '/api/signup' : '/api/login', { method: 'POST', body });
           S.me = r.me;
+          track(signup ? 'sign_up' : 'login', { method: 'pin' });
           store.set('names', [r.me.name, ...recent.filter(n => n.toLowerCase() !== r.me.name.toLowerCase())].slice(0, 5));
           if (inviteFromLink) history.replaceState(null, '', location.pathname);
           S.tab = 'learn';
